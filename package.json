@@ -1,0 +1,14 @@
+{
+  "name": "barberia-el-filo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web y panel de administración para Barbería El Filo",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

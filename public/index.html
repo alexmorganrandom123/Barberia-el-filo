@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbería El Filo — Cortes clásicos, estilo moderno</title>
+  <meta name="description" content="Barbería El Filo: cortes clásicos, degradados, barba y afeitado con barberos expertos. Reserva tu cita en línea.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f0d0b'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9C%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Inicio">
+        <span class="brand-mark" aria-hidden="true">✂</span>
+        <span class="brand-text">
+          <strong data-bind="business_name">Barbería El Filo</strong>
+          <small data-bind="tagline">Cortes clásicos, estilo moderno</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-gold btn-sm" href="#reservar">Reservar cita</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="kicker">Barbería · La Habana</p>
+        <h1>El arte del <em>buen corte</em>.</h1>
+        <p class="hero-lead" data-bind="description">Más que un corte: una experiencia. Barberos con oficio, productos de primera y un trato que se nota desde que entras.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#reservar">Reservar cita</a>
+          <a class="btn btn-ghost btn-lg" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>4.9<span class="star">★</span></strong><span>Valoración de clientes</span></div>
+          <div><strong>+3</strong><span>Barberos expertos</span></div>
+          <div><strong>24/7</strong><span>Reserva en línea</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Nuestras ventajas">
+      <div class="container features-grid">
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">✂️</span>
+          <div><h3>Oficio de verdad</h3><p>Técnica clásica con acabados modernos, a navaja y tijera.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">🧴</span>
+          <div><h3>Productos premium</h3><p>Toallas calientes, aceites y bálsamos de primera calidad.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">📅</span>
+          <div><h3>Reserva en línea</h3><p>Elige servicio, barbero y hora. Sin llamadas ni esperas.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">💈</span>
+          <div><h3>Ambiente único</h3><p>Sillón de cuero, buena música y café recién hecho.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Lo que hacemos</p>
+          <h2>Servicios</h2>
+          <p class="section-sub">Elige tu servicio y reserva en línea. El pago se hace en el local.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid">
+          <p class="loading">Cargando servicios…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Nuestro equipo</p>
+          <h2>Los que hacen la magia</h2>
+          <p class="section-sub">Cada barbero tiene su especialidad. Elige al tuyo al reservar.</p>
+        </div>
+        <div class="team-grid" id="teamGrid">
+          <p class="loading">Cargando equipo…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservar" class="section booking-section">
+      <div class="container booking-layout">
+        <div class="booking-info">
+          <p class="kicker">Reserva tu cita</p>
+          <h2>Tu silla te espera.</h2>
+          <p>Reserva en menos de un minuto. Te confirmamos por teléfono o WhatsApp.</p>
+          <ol class="steps-list">
+            <li><span>1</span>Elige tu servicio favorito.</li>
+            <li><span>2</span>Elige a tu barbero de confianza.</li>
+            <li><span>3</span>Selecciona el día y la hora libre.</li>
+            <li><span>4</span>Deja tu nombre y teléfono. ¡Listo!</li>
+          </ol>
+          <div class="booking-help">
+            <p>¿Prefieres reservar por WhatsApp?</p>
+            <a class="btn btn-whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-block">
+              <div class="form-label"><span class="step-num">1</span><label for="bkService">Servicio</label></div>
+              <select id="bkService" required>
+                <option value="">Selecciona un servicio</option>
+              </select>
+            </div>
+
+            <div class="form-block">
+              <div class="form-label"><span class="step-num">2</span><label for="bkBarber">Barbero</label></div>
+              <select id="bkBarber" required>
+                <option value="">Selecciona un barbero</option>
+              </select>
+            </div>
+
+            <div class="form-block">
+              <div class="form-label"><span class="step-num">3</span><label for="bkDate">Fecha y hora</label></div>
+              <input type="date" id="bkDate" required>
+              <p class="field-hint" id="availabilityHint">Elige servicio, barbero y fecha para ver las horas libres.</p>
+              <div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div>
+            </div>
+
+            <div class="form-block">
+              <div class="form-label"><span class="step-num">4</span><label for="bkName">Tus datos</label></div>
+              <div class="form-row">
+                <input type="text" id="bkName" placeholder="Nombre y apellido" autocomplete="name" maxlength="80" required>
+                <input type="tel" id="bkPhone" placeholder="Teléfono / WhatsApp" autocomplete="tel" maxlength="30" required>
+              </div>
+              <textarea id="bkNotes" placeholder="Notas para tu barbero (opcional)" rows="2" maxlength="400"></textarea>
+            </div>
+
+            <div class="booking-summary" id="bookingSummary" hidden></div>
+            <p class="form-error" id="bookingError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-gold btn-block" id="bookingSubmit">Confirmar reserva</button>
+          </form>
+
+          <div class="booking-success" id="bookingSuccess" hidden>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>¡Reserva recibida!</h3>
+            <p>Te esperamos. Guarda tu código de reserva:</p>
+            <div class="booking-code" id="successCode"></div>
+            <dl class="success-details" id="successDetails"></dl>
+            <p class="field-hint">La barbería confirmará tu cita por teléfono o WhatsApp.</p>
+            <button class="btn btn-ghost" id="newBookingBtn" type="button">Hacer otra reserva</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Visítanos</p>
+          <h2>Contacto y horario</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Dónde estamos</h3>
+            <ul class="contact-list">
+              <li><span class="ci" aria-hidden="true">📍</span><div><strong>Dirección</strong><p data-bind="address">—</p></div></li>
+              <li><span class="ci" aria-hidden="true">📞</span><div><strong>Teléfono</strong><p><a data-bind="phone" href="#">—</a></p></div></li>
+              <li><span class="ci" aria-hidden="true">✉️</span><div><strong>Correo</strong><p><a data-bind="email" id="emailLink" href="#">—</a></p></div></li>
+              <li><span class="ci" aria-hidden="true">📸</span><div><strong>Instagram</strong><p data-bind="instagram">—</p></div></li>
+            </ul>
+            <a class="btn btn-whatsapp" id="whatsappLink2" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          </div>
+          <div class="hours-card">
+            <h3>Horario de atención</h3>
+            <ul class="hours-list" id="hoursList"></ul>
+            <p class="field-hint">Las reservas en línea se abren en el horario de atención de cada día.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">✂</span>
+        <div>
+          <strong data-bind="business_name">Barbería El Filo</strong>
+          <p data-bind="tagline">Cortes clásicos, estilo moderno</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del pie">
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#contacto">Contacto</a>
+        <a href="/admin">Administración</a>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> <span data-bind="business_name">Barbería El Filo</span>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

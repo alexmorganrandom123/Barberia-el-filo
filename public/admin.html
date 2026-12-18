@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración — Barbería El Filo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f0d0b'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9C%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <!-- Vista de inicio de sesión -->
+  <div class="login-view" id="loginView">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">✂</span>
+        <span class="login-eyebrow">Panel de administración</span>
+        <h1>Barbería El Filo</h1>
+      </div>
+      <label for="loginPassword">Contraseña</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Escribe tu contraseña" required>
+      <p class="form-error" id="loginError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-gold btn-block" id="loginSubmit">Entrar al panel</button>
+      <a class="back-link" href="/">← Volver a la página principal</a>
+    </form>
+  </div>
+
+  <!-- Aplicación de administración -->
+  <div class="admin-app" id="appView" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Ver sitio público">
+        <span class="brand-mark" aria-hidden="true">✂</span>
+        <span class="brand-text">
+          <strong>El Filo</strong>
+          <small>Administración</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Secciones del panel">
+        <button type="button" data-view="overview" class="is-active"><span aria-hidden="true">📊</span> Resumen</button>
+        <button type="button" data-view="appointments"><span aria-hidden="true">📅</span> Citas</button>
+        <button type="button" data-view="services"><span aria-hidden="true">✂️</span> Servicios</button>
+        <button type="button" data-view="barbers"><span aria-hidden="true">👥</span> Equipo</button>
+        <button type="button" data-view="hours"><span aria-hidden="true">🕒</span> Horario</button>
+        <button type="button" data-view="settings"><span aria-hidden="true">⚙️</span> Ajustes</button>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener">Ver sitio público ↗</a>
+        <button type="button" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 id="pageTitle">Resumen</h1>
+          <p class="page-sub" id="pageSub"></p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="topAction" hidden></button>
+      </header>
+
+      <!-- Resumen -->
+      <section class="view" id="view-overview">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="todayTitle">Citas de hoy</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="appointments">Ver todas</button>
+          </div>
+          <div id="todayList"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Próximas citas</h2></div>
+          <div id="upcomingList"></div>
+        </div>
+      </section>
+
+      <!-- Citas -->
+      <section class="view" id="view-appointments" hidden>
+        <div class="panel">
+          <div class="filters">
+            <div class="filter-field">
+              <label for="fltFrom">Desde</label>
+              <input type="date" id="fltFrom">
+            </div>
+            <div class="filter-field">
+              <label for="fltTo">Hasta</label>
+              <input type="date" id="fltTo">
+            </div>
+            <div class="filter-field">
+              <label for="fltStatus">Estado</label>
+              <select id="fltStatus">
+                <option value="">Todos</option>
+                <option value="pending">Pendientes</option>
+                <option value="confirmed">Confirmadas</option>
+                <option value="completed">Completadas</option>
+                <option value="cancelled">Canceladas</option>
+              </select>
+            </div>
+            <div class="filter-field filter-search">
+              <label for="fltQ">Buscar</label>
+              <input type="search" id="fltQ" placeholder="Nombre, teléfono o código">
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="fltToday">Hoy</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="fltClear">Limpiar</button>
+            </div>
+          </div>
+          <div id="appointmentsTable"></div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section class="view" id="view-services" hidden>
+        <div class="panel">
+          <p class="panel-note">Los servicios inactivos no aparecen en la página pública ni se pueden reservar.</p>
+          <div id="servicesTable"></div>
+        </div>
+      </section>
+
+      <!-- Equipo -->
+      <section class="view" id="view-barbers" hidden>
+        <div class="panel">
+          <p class="panel-note">Los barberos inactivos no aparecen en la página pública ni se pueden seleccionar al reservar.</p>
+          <div id="barbersTable"></div>
+        </div>
+      </section>
+
+      <!-- Horario -->
+      <section class="view" id="view-hours" hidden>
+        <div class="panel">
+          <p class="panel-note">Define los días y horas de atención. Las reservas en línea solo se ofrecen dentro de este horario.</p>
+          <div id="hoursForm" class="hours-edit"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-gold" id="saveHoursBtn">Guardar horario</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ajustes -->
+      <section class="view" id="view-settings" hidden>
+        <div class="panel">
+          <h2>Datos del negocio</h2>
+          <form id="settingsForm" class="form-grid" novalidate>
+            <label>Nombre del negocio
+              <input type="text" id="set_business_name" maxlength="200" required>
+            </label>
+            <label>Frase corta (eslogan)
+              <input type="text" id="set_tagline" maxlength="200">
+            </label>
+            <label class="span-2">Descripción
+              <textarea id="set_description" rows="3" maxlength="800"></textarea>
+            </label>
+            <label class="span-2">Dirección
+              <input type="text" id="set_address" maxlength="200">
+            </label>
+            <label>Teléfono
+              <input type="text" id="set_phone" maxlength="200">
+            </label>
+            <label>WhatsApp (solo números, con código de país)
+              <input type="text" id="set_whatsapp" maxlength="200" placeholder="5355551234">
+            </label>
+            <label>Correo electrónico
+              <input type="email" id="set_email" maxlength="200">
+            </label>
+            <label>Instagram
+              <input type="text" id="set_instagram" maxlength="200" placeholder="@barberiaelfilo">
+            </label>
+            <label>Símbolo de moneda
+              <input type="text" id="set_currency" maxlength="8" required>
+            </label>
+            <div class="form-actions span-2">
+              <button type="submit" class="btn btn-gold" id="saveSettingsBtn">Guardar cambios</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Seguridad</h2>
+          <p class="panel-note">Cambia la contraseña del panel. Al hacerlo se cierran las demás sesiones abiertas.</p>
+          <form id="passwordForm" class="form-grid" novalidate>
+            <label class="span-2">Contraseña actual
+              <input type="password" id="pwdCurrent" autocomplete="current-password" required>
+            </label>
+            <label>Nueva contraseña (mínimo 8 caracteres)
+              <input type="password" id="pwdNext" autocomplete="new-password" minlength="8" required>
+            </label>
+            <label>Repite la nueva contraseña
+              <input type="password" id="pwdNext2" autocomplete="new-password" minlength="8" required>
+            </label>
+            <div class="form-actions span-2">
+              <button type="submit" class="btn btn-ghost" id="savePasswordBtn">Cambiar contraseña</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal reutilizable -->
+  <div class="modal-root" id="modalRoot" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

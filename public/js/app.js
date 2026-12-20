@@ -48,12 +48,26 @@ function initials(name) {
 }
 
 let toastTimer = null;
+function hideToast() {
+  const toast = $('#toast');
+  if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) toast.hidePopover();
+  toast.hidden = true;
+}
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
   toast.hidden = false;
+  if (typeof toast.showPopover === 'function' && !toast.matches(':popover-open')) toast.showPopover();
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (toast.hidden = true), 3200);
+  toastTimer = setTimeout(hideToast, 3200);
+}
+
+// Usa la transición de vista del navegador si existe; si no, cambia el contenido directo.
+function withViewTransition(update) {
+  if (typeof document.startViewTransition !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return update();
+  }
+  return document.startViewTransition(update);
 }
 
 async function api(path, options = {}) {
@@ -335,9 +349,13 @@ async function handleBookingSubmit(event) {
       <div><dt>Fecha</dt><dd>${esc(formatDateLong(a.date))}</dd></div>
       <div><dt>Hora</dt><dd>${esc(to12h(a.time))}</dd></div>
       <div><dt>Precio</dt><dd>${esc(formatMoney(a.price_cents, state.site.settings.currency))}</dd></div>`;
-    $('#bookingForm').hidden = true;
-    $('#bookingSuccess').hidden = false;
-    $('#bookingSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const transition = withViewTransition(() => {
+      $('#bookingForm').hidden = true;
+      $('#bookingSuccess').hidden = false;
+    });
+    const reveal = () => $('#bookingSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (transition && transition.finished) transition.finished.then(reveal);
+    else reveal();
     state.selectedTime = '';
   } catch (err) {
     showBookingError(err.message);
@@ -349,8 +367,10 @@ async function handleBookingSubmit(event) {
 }
 
 function resetBookingForm() {
-  $('#bookingSuccess').hidden = true;
-  $('#bookingForm').hidden = false;
+  withViewTransition(() => {
+    $('#bookingSuccess').hidden = true;
+    $('#bookingForm').hidden = false;
+  });
   $('#bookingForm').reset();
   state.selectedTime = '';
   state.slots = [];

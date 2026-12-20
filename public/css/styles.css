@@ -20,7 +20,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 84px; scrollbar-color: rgba(200, 150, 62, 0.45) #120f0c; }
+::selection { background: var(--gold); color: #1a1206; }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -33,10 +35,10 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--gold-light); text-decoration: none; }
 a:hover { color: #fff; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 0.5em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 0.5em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
 h3 { font-size: 1.3rem; }
-p { margin: 0 0 1em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
 .container { width: min(1160px, 92vw); margin: 0 auto; }
 [hidden] { display: none !important; }
 
@@ -86,6 +88,18 @@ p { margin: 0 0 1em; }
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
 .brand:hover { color: var(--text); }
@@ -131,12 +145,14 @@ p { margin: 0 0 1em; }
 
 /* --------------------------------- Hero --------------------------------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; }
-.hero-bg {
+.hero-img {
   position: absolute;
   inset: 0;
-  background: url("/img/hero.webp") center 35% / cover no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
   z-index: -2;
-  transform: scale(1.02);
 }
 .hero::after {
   content: "";
@@ -428,9 +444,9 @@ textarea { resize: vertical; min-height: 68px; }
 /* --------------------------------- Toast -------------------------------- */
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: 26px;
+  inset: auto auto 26px 50%;
   transform: translateX(-50%);
+  margin: 0;
   background: #241d16;
   border: 1px solid rgba(200, 150, 62, 0.45);
   color: var(--text);
@@ -439,9 +455,106 @@ textarea { resize: vertical; min-height: 68px; }
   font-size: 0.9rem;
   box-shadow: var(--shadow);
   z-index: 100;
+  width: max-content;
   max-width: 90vw;
   text-align: center;
 }
+@supports selector(:popover-open) {
+  .toast {
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity 0.25s ease, translate 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  .toast:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .toast:popover-open {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}
+
+/* ---------------------------- Movimiento y scroll ----------------------- */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+@keyframes hero-zoom {
+  from { scale: 1.1; }
+  to { scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner > * {
+    animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-inner > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-inner > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-inner > :nth-child(4) { animation-delay: 0.24s; }
+  .hero-inner > :nth-child(5) { animation-delay: 0.32s; }
+}
+
+/* Funciones nuevas del navegador. Si no las soporta, todo queda visible y quieto. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head,
+    .feature,
+    .service-card,
+    .barber-card,
+    .booking-info,
+    .booking-card,
+    .contact-card,
+    .hours-card {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .services-grid > :nth-child(4n + 2),
+    .team-grid > :nth-child(3n + 2) { animation-range: entry 12% entry 82%; }
+    .services-grid > :nth-child(4n + 3),
+    .team-grid > :nth-child(3n + 3) { animation-range: entry 22% entry 92%; }
+    .services-grid > :nth-child(4n + 4) { animation-range: entry 30% entry 100%; }
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+    .hero-img {
+      animation: hero-zoom linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@supports (field-sizing: content) {
+  textarea { field-sizing: content; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Transición suave al pasar de formulario a reserva confirmada. */
+.booking-card { view-transition-name: booking; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-group(booking) { animation-duration: 0.35s; }
 
 /* ------------------------------ Responsive ------------------------------ */
 @media (max-width: 1024px) {
@@ -462,8 +575,21 @@ textarea { resize: vertical; min-height: 68px; }
     border-bottom: 1px solid var(--line);
     padding: 10px 4vw 22px;
     display: none;
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity 0.25s ease, translate 0.25s ease, display 0.25s allow-discrete;
   }
-  .main-nav.is-open { display: flex; }
+  .main-nav.is-open {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .main-nav.is-open {
+      opacity: 0;
+      translate: 0 -10px;
+    }
+  }
   .main-nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .main-nav .btn { margin-top: 16px; }
   .team-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
